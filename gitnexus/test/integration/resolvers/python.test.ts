@@ -3098,6 +3098,7 @@ describe('Python union receiver resolution', () => {
     'field_shared',
     'field_qualified_arms',
     'param_optional_union',
+    'param_marked_arms',
   ])('binds %s to the one declaration both arms inherit', (source) => {
     const calls = callsFrom(source);
     expect(calls).toHaveLength(1);

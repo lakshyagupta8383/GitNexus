@@ -194,7 +194,9 @@ export function pythonUnionMembers(
   return arms.length >= 2 ? arms : undefined;
 }
 
-const PY_NAME = String.raw`[\p{L}_][\p{L}\p{N}_]*`;
+// Python's identifier rule (XID_Start / XID_Continue), so a name with a
+// combining mark (a decomposed `é`) or a connector such as `‿` is still a name.
+const PY_NAME = String.raw`[\p{ID_Start}_]\p{ID_Continue}*`;
 const UNION_SUBSCRIPT_RE = new RegExp(String.raw`^((?:${PY_NAME}\.)?Union)\[(.+)\]$`, 'su');
 const OPTIONAL_SUBSCRIPT_RE = new RegExp(String.raw`^((?:${PY_NAME}\.)?Optional)\[(.+)\]$`, 'su');
 const UNION_ARM_NAME_RE = new RegExp(String.raw`^${PY_NAME}(?:\.${PY_NAME})*$`, 'u');

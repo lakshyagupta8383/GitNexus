@@ -5,7 +5,7 @@ from typing import Union
 
 import servers
 
-from servers import AsyncServer, SyncServer, Unrelated
+from servers import AsyncServer, SyncServer, Unrelated, CaféMarkedA, CaféMarkedB
 
 
 class HttpServer:
@@ -72,4 +72,8 @@ def container_of_union(items: list[AsyncServer | SyncServer]) -> int:
 
 
 def param_optional_union(server: typing.Optional[Union[AsyncServer, SyncServer]]) -> int:
+    return server.enrich()
+
+
+def param_marked_arms(server: CaféMarkedA | CaféMarkedB) -> int:
     return server.enrich()

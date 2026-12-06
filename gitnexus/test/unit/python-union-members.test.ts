@@ -19,6 +19,11 @@ describe('pythonUnionMembers', () => {
     ['Optional[Union[AsyncServer, SyncServer]]', ['AsyncServer', 'SyncServer']],
     ['typing.Optional[AsyncServer | SyncServer]', ['AsyncServer', 'SyncServer']],
     ['Сервер | caféServer', ['Сервер', 'caféServer']],
+    // A decomposed é (e + U+0301 COMBINING ACUTE ACCENT) is a valid Python name.
+    ['Cafe\u0301A | Cafe\u0301B', ['Cafe\u0301A', 'Cafe\u0301B']],
+    ['Union[Cafe\u0301A, Cafe\u0301B]', ['Cafe\u0301A', 'Cafe\u0301B']],
+    // Connector punctuation (U+203F) and the middle dot (U+00B7) continue a name too.
+    ['a\u203Fb | x\u00B7y', ['a\u203Fb', 'x\u00B7y']],
   ])('splits %s into its arms', (spelling, arms) => {
     expect(pythonUnionMembers(spelling)).toEqual(arms);
   });
